@@ -35,3 +35,8 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Relevant info ###
+/docker-compose.yml
+/houses.json
+/application.properties

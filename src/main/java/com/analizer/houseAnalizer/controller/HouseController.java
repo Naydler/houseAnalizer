@@ -1,5 +1,6 @@
 package com.analizer.houseAnalizer.controller;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import com.analizer.houseAnalizer.entity.House;
@@ -20,8 +21,16 @@ public class HouseController {
         return repository.findAll();
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<House> getById(@PathVariable String id) {
+        return repository.findById(id)
+                .map(house -> ResponseEntity.ok(house))
+                .orElse(ResponseEntity.notFound().build());
+    }
+
     @PostMapping
     public House create(@RequestBody House house) {
         return repository.save(house);
     }
+
 }
